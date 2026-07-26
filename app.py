@@ -9,15 +9,15 @@ from typing import Any
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 
-from target_discovery.config.harness_config import load_config, save_config
-from target_discovery.config.settings import settings
-from target_discovery.loops.event_driven_loop import run_target_discovery
-from target_discovery.loops.hill_climbing_loop import (
+from harness_config import load_config, save_config
+from settings import settings
+from event_driven_loop import run_target_discovery
+from hill_climbing_loop import (
     _load_analysis_history,
     load_traces,
     run_hill_climbing,
 )
-from target_discovery.loops.trigger_service import TriggerEvent
+from trigger_service import TriggerEvent
 
 logger = logging.getLogger(__name__)
 
@@ -311,7 +311,7 @@ async def api_hill_climb() -> dict[str, Any]:
 
 @app.post("/api/polling/start")
 async def api_polling_start() -> dict[str, Any]:
-    from target_discovery.loops.trigger_service import TriggerService
+    from trigger_service import TriggerService
     ts = TriggerService()
 
     async def on_trigger(event: TriggerEvent):

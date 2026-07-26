@@ -6,13 +6,13 @@ from typing import Any
 
 from langchain_groq import ChatGroq
 
-from target_discovery.config.harness_config import (
+from harness_config import (
     HarnessConfig,
     load_config,
     update_config,
 )
-from target_discovery.config.prompts import ANALYSIS_AGENT_PROMPT
-from target_discovery.config.settings import settings
+from prompts import ANALYSIS_AGENT_PROMPT
+from settings import settings
 
 logger = logging.getLogger(__name__)
 

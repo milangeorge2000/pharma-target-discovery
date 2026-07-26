@@ -8,8 +8,8 @@ from typing import Any, Callable
 
 import httpx
 
-from target_discovery.config.settings import settings
-from target_discovery.schemas.models import TriggerEvent
+from settings import settings
+from models import TriggerEvent
 
 logger = logging.getLogger(__name__)
 

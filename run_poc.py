@@ -7,10 +7,10 @@ from datetime import datetime
 
 import uvicorn
 
-from target_discovery.config.settings import settings
-from target_discovery.loops.event_driven_loop import run_target_discovery
-from target_discovery.loops.hill_climbing_loop import run_hill_climbing
-from target_discovery.loops.trigger_service import TriggerEvent
+from settings import settings
+from event_driven_loop import run_target_discovery
+from hill_climbing_loop import run_hill_climbing
+from trigger_service import TriggerEvent
 
 logging.basicConfig(
     level=settings.log_level,
@@ -25,7 +25,7 @@ Target Discovery Agent — Loops 3 & 4 POC
 =========================================
 
 Usage:
-  python -m target_discovery.run_poc <command> [options]
+  python run_poc.py <command> [options]
 
 Commands:
   discover   Run one target discovery cycle (Loop 3)
@@ -38,22 +38,22 @@ Commands:
 
 Examples:
   # Single discovery
-  python -m target_discovery.run_poc discover --disease "Pulmonary Fibrosis"
+  python run_poc.py discover --disease "Pulmonary Fibrosis"
 
   # Discovery with custom config
-  python -m target_discovery.run_poc discover --disease "Alzheimer Disease"
+  python run_poc.py discover --disease "Alzheimer Disease"
 
   # Batch 5 runs then hill climb
-  python -m target_discovery.run_poc batch --runs 5 --disease "Pulmonary Fibrosis"
+  python run_poc.py batch --runs 5 --disease "Pulmonary Fibrosis"
 
   # Start the web UI
-  python -m target_discovery.run_poc ui
+  python run_poc.py ui
 
   # Start the MCP server
-  python -m target_discovery.run_poc mcp
+  python run_poc.py mcp
 
   # Full demo
-  python -m target_discovery.run_poc demo
+  python run_poc.py demo
 """
 
 
@@ -175,7 +175,7 @@ async def cmd_demo() -> None:
 
 
 async def cmd_poll() -> None:
-    from target_discovery.loops.trigger_service import TriggerService
+    from trigger_service import TriggerService
 
     ts = TriggerService()
 
@@ -192,13 +192,13 @@ async def cmd_poll() -> None:
 
 
 async def cmd_mcp() -> None:
-    from target_discovery.mcp_server import run_mcp_server
+    from mcp_server import run_mcp_server
     logger.info(f"Starting MCP server on port {settings.mcp_port}")
     run_mcp_server()
 
 
 async def cmd_ui() -> None:
-    from target_discovery.ui.app import app
+    from app import app
     logger.info(f"Starting UI server on http://localhost:{settings.ui_port}")
     config = uvicorn.Config(app, host="0.0.0.0", port=settings.ui_port, log_level="info")
     server = uvicorn.Server(config)
