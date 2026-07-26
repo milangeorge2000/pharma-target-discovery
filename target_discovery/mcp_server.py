@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 from fastmcp import FastMCP
 
-from settings import settings
+from target_discovery.config.settings import settings
 
 logger = logging.getLogger(__name__)
 

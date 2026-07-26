@@ -5,8 +5,8 @@ import logging
 import re
 from typing import Any
 
-from harness_config import HarnessConfig
-from models import GraderScore
+from target_discovery.config.harness_config import HarnessConfig
+from target_discovery.schemas.models import GraderScore
 
 logger = logging.getLogger(__name__)
 
