@@ -6,8 +6,8 @@ import os
 from datetime import datetime
 from typing import Any
 
-from target_discovery.config.settings import settings
-from target_discovery.schemas.models import HarnessConfig
+from settings import settings
+from models import HarnessConfig
 
 logger = logging.getLogger(__name__)
 

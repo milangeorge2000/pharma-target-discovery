@@ -8,18 +8,18 @@ from deepagents import create_deep_agent
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_groq import ChatGroq
 
-from target_discovery.config.harness_config import HarnessConfig
-from target_discovery.config.prompts import (
+from harness_config import HarnessConfig
+from prompts import (
     CLINICAL_TRIALS_AGENT_PROMPT,
     DRUG_REPURPOSING_AGENT_PROMPT,
     OPEN_TARGETS_AGENT_PROMPT,
     PUBMED_AGENT_PROMPT,
 )
-from target_discovery.config.settings import settings
-from target_discovery.tools.clinical_trials_tools import get_trial_details, search_trials
-from target_discovery.tools.drug_tools import search_drugcentral, search_openfda
-from target_discovery.tools.open_targets_tools import get_target_info, query_target_disease
-from target_discovery.tools.pubmed_tools import fetch_abstract, search_pubmed
+from settings import settings
+from clinical_trials_tools import get_trial_details, search_trials
+from drug_tools import search_drugcentral, search_openfda
+from open_targets_tools import get_target_info, query_target_disease
+from pubmed_tools import fetch_abstract, search_pubmed
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +76,7 @@ def build_drug_sub_agent(llm: BaseChatModel, disease: str) -> Any:
 
 
 def load_skills(config: HarnessConfig) -> list[str]:
-    skills_dir = Path(__file__).parent.parent / "skills"
+    skills_dir = Path(__file__).parent
     loaded = []
     for skill_file in config.skill_files:
         path = skills_dir / skill_file
