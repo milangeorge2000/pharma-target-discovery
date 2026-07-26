@@ -6,8 +6,8 @@ import os
 from datetime import datetime
 from typing import Any
 
-from harness_config import HarnessConfig, load_config
-from settings import settings
+from target_discovery.config.harness_config import HarnessConfig, load_config
+from target_discovery.config.settings import settings
 
 logger = logging.getLogger(__name__)
 
@@ -121,7 +121,7 @@ async def run_hill_climbing(
 
 
 async def run_analysis(traces: list[dict[str, Any]]) -> dict[str, Any]:
-    from analysis_agent import run_analysis as _run_analysis
+    from target_discovery.agents.analysis_agent import run_analysis as _run_analysis
     config = load_config()
     return await _run_analysis(traces, config)
 
@@ -130,5 +130,5 @@ async def apply_recommendations(
     recommendations: dict[str, Any],
     traces: list[dict[str, Any]],
 ) -> HarnessConfig:
-    from analysis_agent import apply_recommendations as _apply
+    from target_discovery.agents.analysis_agent import apply_recommendations as _apply
     return await _apply(recommendations, traces)

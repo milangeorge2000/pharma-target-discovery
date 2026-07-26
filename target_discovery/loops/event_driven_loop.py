@@ -8,12 +8,12 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from build_supervisor import build_supervisor_agent
-from grader import grade_agent_output
-from harness_config import HarnessConfig, load_config
-from settings import settings
-from trigger_service import TriggerEvent
-from models import (
+from target_discovery.agents.build_supervisor import build_supervisor_agent
+from target_discovery.agents.grader import grade_agent_output
+from target_discovery.config.harness_config import HarnessConfig, load_config
+from target_discovery.config.settings import settings
+from target_discovery.loops.trigger_service import TriggerEvent
+from target_discovery.schemas.models import (
     GraderScore,
     Trace,
 )
